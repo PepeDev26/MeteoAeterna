@@ -1,0 +1,503 @@
+:root {
+  /* Dark fantasy overlay to blend heavily with Papyrus */
+  --color-parchment: rgba(30, 20, 15, 0.85); 
+  --color-parchment-dark: rgba(15, 10, 5, 0.95);
+  --color-parchment-light: rgba(50, 35, 25, 0.85);
+  --color-ink-dark: #f1ebd8; 
+  --color-ink-faded: #bba990;
+  --color-ink-red: #d94242; 
+  --color-ink-blue: #639ce8;
+  --color-ink-gold: #e2b450;
+  --color-border-thick: #734832;
+  
+  --font-heading: 'MedievalSharp', cursive;
+  --font-body: 'Almendra', serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background-color: #050302; 
+  color: var(--color-ink-dark);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  padding: 1vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Base irregular border mixin: gives the hand-drawn dark vibe */
+.irregular-border {
+  border: 2px solid var(--color-border-thick);
+  border-radius: 0px;
+  box-shadow: inset 0 0 15px rgba(0,0,0,0.8), 0 5px 15px rgba(0,0,0,0.7);
+}
+
+.illuminated-border {
+  max-width: 1200px;
+  width: 100%;
+  background-image: url('/fondo.png');
+  background-size: cover;
+  background-position: center;
+  padding: 1rem;
+  border: 2px solid var(--color-border-thick);
+  border-radius: 0px;
+  box-shadow: 0 0 40px rgba(0,0,0,0.9);
+}
+
+.app-container {
+  background: var(--color-parchment);
+  padding: 1.5rem;
+  box-shadow: inset 0 0 50px rgba(0,0,0,0.9);
+}
+
+/* API Tabs */
+.api-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.tab-btn {
+  background: var(--color-parchment-dark);
+  color: var(--color-ink-faded);
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  padding: 0.5rem 2rem;
+  cursor: pointer;
+  border-radius: 0px;
+  border: 2px solid var(--color-border-thick);
+  transition: all 0.3s;
+}
+.tab-btn:hover {
+  background: var(--color-parchment);
+  color: var(--color-ink-gold);
+}
+.tab-btn.active {
+  background: var(--color-parchment);
+  color: var(--color-ink-red);
+  border-color: var(--color-ink-red);
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.8), 0 0 8px var(--color-ink-red);
+}
+
+/* Painted icons */
+.painted-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 2px solid var(--color-border-thick);
+  border-radius: 0px;
+  box-shadow: inset 0 0 5px rgba(0,0,0,0.8), 0 2px 8px rgba(0,0,0,0.5);
+  filter: sepia(0.3) contrast(1.1) brightness(0.85); /* darken painted images slightly to fit the dark fantasy */
+}
+
+/* Frames and Containers */
+.framed-box {
+  background: var(--color-parchment-light);
+  margin-bottom: 1rem;
+  padding: 0.8rem;
+}
+.framed-box-inner {
+  background: var(--color-parchment-dark);
+  padding: 0.8rem;
+}
+
+/* Typography */
+h1, h2, h3, .title {
+  font-family: var(--font-heading);
+  text-align: center;
+  font-weight: normal;
+}
+.title {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+  color: var(--color-ink-gold);
+  text-shadow: 2px 2px 4px rgba(0,0,0,1);
+}
+.drop-cap-title {
+  color: var(--color-ink-red);
+  font-size: 4rem;
+  text-shadow: 0 0 10px var(--color-ink-red);
+}
+.drop-cap {
+  color: var(--color-ink-gold);
+  font-size: 3.5rem;
+  float: left;
+  line-height: 0.8;
+  margin-right: 0.3rem;
+  background: var(--color-parchment-dark);
+  padding: 0.2rem;
+  border: 1px solid var(--color-ink-gold);
+}
+
+/* Date Banner */
+.date-banner {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  background-color: var(--color-parchment-dark);
+  padding: 0.5rem;
+}
+.banner-box {
+  flex: 1;
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  color: var(--color-ink-faded);
+  text-transform: uppercase;
+  border-right: 1px dashed var(--color-border-thick);
+}
+.banner-box:last-child { border-right: none; }
+.banner-box span { color: var(--color-ink-red); }
+
+/* Current Weather */
+.current-layout {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+.current-icon-cell {
+  flex: 0 0 120px;
+  background: var(--color-parchment-dark);
+  padding: 0.5rem;
+}
+.weather-icon-large {
+  width: 100%;
+  height: 100%;
+}
+.current-info-cell {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.current-desc {
+  font-size: 1.5rem;
+  color: var(--color-ink-faded);
+}
+.current-desc-text { color: var(--color-ink-dark); }
+.current-temp {
+  font-family: var(--font-heading);
+  font-size: 4rem;
+  color: var(--color-ink-red);
+  text-shadow: 0 0 8px rgba(0,0,0,0.8);
+}
+.current-meta-cell {
+  flex: 0 0 220px;
+  font-size: 1.2rem;
+}
+
+/* Forecast Grid */
+.forecast-grid {
+  display: flex;
+  gap: 0.8rem;
+  overflow-x: auto;
+  padding: 1rem 0;
+}
+.day-card {
+  flex: 1;
+  min-width: 140px;
+  background: var(--color-parchment-light);
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: all 0.3s;
+  border-radius: 0px;
+  border: 2px solid var(--color-border-thick);
+}
+.day-card:hover {
+  background: var(--color-parchment);
+  transform: translateY(-2px);
+}
+.day-card.active {
+  background: var(--color-parchment-dark);
+  border-color: var(--color-ink-gold);
+  box-shadow: inset 0 0 15px rgba(0,0,0,0.9), 0 0 10px var(--color-ink-gold);
+}
+.card-header {
+  border-bottom: 2px dashed var(--color-border-thick);
+  text-align: center;
+  font-family: var(--font-heading);
+  padding: 0.5rem;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  color: var(--color-ink-gold);
+}
+.card-icon-area {
+  padding: 1rem;
+  text-align: center;
+}
+.card-icon {
+  width: 110px;
+  height: 110px;
+  margin: 0 auto;
+}
+.card-body {
+  padding: 0.5rem;
+  text-align: center;
+  line-height: 1.3;
+}
+.card-desc {
+  font-weight: bold;
+  text-transform: uppercase;
+  color: var(--color-ink-dark);
+  margin-bottom: 0.5rem;
+}
+.card-temp {
+  color: var(--color-ink-red);
+  font-size: 1.2rem;
+  font-family: var(--font-heading);
+}
+.card-metrics {
+  color: var(--color-ink-faded);
+  font-size: 0.9rem;
+}
+
+/* Hourly Pane */
+.hourly-pane {
+  background-color: var(--color-parchment-dark);
+}
+.hourly-header {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px dashed var(--color-ink-faded);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+}
+.hourly-header h3 {
+  font-size: 1.4rem;
+  color: var(--color-ink-gold);
+}
+.hourly-header p {
+  color: var(--color-ink-red);
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+}
+
+.hourly-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  max-height: 250px;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+.hourly-grid::-webkit-scrollbar { width: 8px; }
+.hourly-grid::-webkit-scrollbar-track { background: var(--color-parchment-dark); }
+.hourly-grid::-webkit-scrollbar-thumb { background: var(--color-ink-red); }
+
+.hour-box {
+  width: calc(25% - 0.6rem);
+  background: var(--color-parchment-light);
+  display: flex;
+  align-items: center;
+  padding: 0.5rem;
+  gap: 8px;
+  border-radius: 0px;
+  border: 2px solid var(--color-border-thick);
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+.hour-box:hover {
+  background: var(--color-parchment);
+  transform: scale(1.05);
+  box-shadow: inset 0 0 8px rgba(0,0,0,0.8);
+}
+.hour-box-time {
+  font-family: var(--font-heading);
+  color: var(--color-ink-red);
+  width: 40px;
+}
+.hour-box-icon {
+  width: 35px; height: 35px;
+}
+.hour-box-stats {
+  font-size: 0.95rem;
+  color: var(--color-ink-dark);
+}
+
+.loader-container {
+  text-align: center;
+  padding: 4rem 0;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  color: var(--color-ink-red);
+  text-shadow: 0 0 5px rgba(255,0,0,0.5);
+}
+.hidden { display: none !important; }
+
+/* Footers */
+.app-footer {
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 1.2rem;
+  color: var(--color-ink-faded);
+  border-top: 1px dashed var(--color-border-thick);
+  padding-top: 1rem;
+}
+.app-footer a {
+  color: var(--color-ink-gold);
+  font-family: var(--font-heading);
+  text-decoration: none;
+}
+
+@media (max-width: 800px) {
+  .date-banner { flex-direction: column; }
+  .banner-box { border-right: none; border-bottom: 1px dashed var(--color-border-thick); }
+  .current-layout { flex-direction: column; }
+  .hour-box { width: calc(50% - 0.4rem); }
+  .api-tabs { flex-direction: column; align-items: stretch; }
+}
+
+/* Modal / Ventana Flotante */
+.modal {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.85); /* Oscurece el fondo */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.modal-content {
+  background: var(--color-parchment-dark);
+  padding: 2rem;
+  width: 90%;
+  max-width: 450px;
+  position: relative;
+  text-align: center;
+  box-shadow: inset 0 0 30px rgba(0,0,0,0.9), 0 0 30px var(--color-ink-gold);
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 10px; right: 20px;
+  background: transparent;
+  border: none;
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  color: var(--color-ink-red);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.modal-close-btn:hover { transform: scale(1.2); color: var(--color-ink-gold); }
+
+.modal-time { color: var(--color-ink-gold); font-size: 2.2rem; margin-bottom: 0.5rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.8); }
+.modal-icon-container { width: 140px; height: 140px; margin: 0 auto 1.5rem; }
+.modal-desc { font-size: 1.6rem; color: var(--color-ink-dark); margin-bottom: 1.5rem; text-transform: uppercase;}
+
+.modal-stats { display: flex; justify-content: space-around; gap: 0.8rem; }
+.stat-box { 
+  background: var(--color-parchment-light); 
+  padding: 1rem 0; 
+  flex: 1; 
+  display: flex; 
+  flex-direction: column; 
+  border: 2px solid var(--color-border-thick);
+  border-radius: 0px; 
+}
+.stat-box span { font-size: 0.95rem; color: var(--color-ink-faded); text-transform: uppercase; margin-bottom: 0.2rem;}
+.stat-box strong { font-size: 1.2rem; color: var(--color-ink-dark); font-family: var(--font-heading); }
+.stat-temp { color: var(--color-ink-red) !important; font-size: 1.7rem !important; }
+
+/* Pestaña: Ciclos Lunares */
+.moon-layout {
+  text-align: center;
+  padding: 2rem;
+}
+.moon-main-display {
+  margin: 1.5rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.large-moon {
+  width: 150px;
+  height: 150px;
+  margin-bottom: 1rem;
+}
+.moon-title {
+  color: var(--color-ink-red);
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+.moon-desc {
+  color: var(--color-ink-faded);
+  font-size: 1.2rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.moon-calendar {
+  margin-top: 2rem;
+  background: var(--color-parchment-light);
+  border: 2px solid var(--color-border-thick);
+  border-radius: 0px;
+  padding: 1rem;
+}
+.moon-calendar-header {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  color: var(--color-ink-gold);
+  text-align: center;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+.moon-calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-family: var(--font-heading);
+  color: var(--color-ink-faded);
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+}
+.moon-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.5rem;
+}
+.moon-cal-cell {
+  background: var(--color-parchment-dark);
+  border: 2px solid var(--color-border-thick);
+  border-radius: 0px;
+  padding: 0.5rem;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+  cursor: default;
+}
+.moon-cal-cell:hover:not(.empty) {
+  background: var(--color-parchment);
+  transform: scale(1.05);
+  box-shadow: 0 0 10px var(--color-ink-gold);
+  z-index: 10;
+}
+.moon-cal-cell.empty {
+  visibility: hidden;
+}
+.moon-cal-cell.today {
+  border-color: var(--color-ink-red);
+  box-shadow: inset 0 0 10px rgba(217,66,66,0.5);
+}
+.moon-cal-date {
+  font-family: var(--font-heading);
+  color: var(--color-ink-dark);
+  font-size: 1rem;
+  align-self: flex-start;
+  margin-bottom: 0.2rem;
+}
+.moon-cal-icon {
+  width: 80px;
+  height: 80px;
+}
+.moon-cal-icon svg {
+  width: 100%;
+  height: 100%;
+}
+

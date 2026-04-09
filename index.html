@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="MeteoAeterna - El clima de Sevilla capital" />
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Dark Fantasy Fonts: MedievalSharp for headings, Almendra for text -->
+    <link href="https://fonts.googleapis.com/css2?family=Almendra:ital,wght@0,400;0,700;1,400;1,700&family=MedievalSharp&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="/style.css" />
+    <title>MeteoAeterna</title>
+  </head>
+  <body>
+    <!-- Elaborate floral/gold border wrapping the entire page -->
+    <div class="illuminated-border">
+      <div class="app-container">
+        
+        <header class="app-header">
+          <h1 class="title"><span class="drop-cap-title">M</span>eteoAeterna de <span class="drop-cap-title">S</span>vellia</h1>
+          
+          <div class="api-tabs">
+            <button id="tab-aemet" class="tab-btn active">Pergaminos AEMET</button>
+            <button id="tab-openmeteo" class="tab-btn">Astros Open-Meteo</button>
+            <button id="tab-moon" class="tab-btn">Ciclos Lunares</button>
+          </div>
+
+          <div class="date-banner">
+            <div class="banner-box">AÑO DE NUESTRO SEÑOR <span id="current-year">MMXXVI</span></div>
+            <div class="banner-box">LUGAR: SVELLIA</div>
+            <div class="banner-box">DÍA: <span id="current-day"></span></div>
+          </div>
+        </header>
+
+        <main>
+          <div id="loader" class="loader-container">
+            <p class="loader-text">Los monjes están descifrando los astros...</p>
+          </div>
+
+          <div id="weather-content" class="weather-content hidden">
+            
+            <!-- Wide banner for current weather, mimicking the Madrid/Toledo wide panes -->
+            <section class="current-weather-pane framed-box">
+              <div class="current-layout">
+                <div class="current-icon-cell">
+                  <div id="current-icon" class="weather-icon-large"></div>
+                </div>
+                <div class="current-info-cell">
+                  <div class="current-desc">
+                    <span class="drop-cap">A</span>hora el cielo de la urbe se muestra: <br/> 
+                    <strong><span id="current-desc-text">--</span></strong>
+                  </div>
+                  <div class="current-temp"><span id="current-temp">--</span>°C</div>
+                </div>
+                <div class="current-meta-cell framed-box-inner">
+                  <p>Vientos Soplantes: <strong id="current-wind">--</strong></p>
+                  <p>Humedad del Aire: <strong id="current-humidity">--</strong></p>
+                </div>
+              </div>
+            </section>
+
+            <!-- Horizontal grid of days -->
+            <section class="forecast-pane">
+              <div id="forecast-grid" class="forecast-grid">
+                <!-- Dynamically populated day boxes -->
+              </div>
+            </section>
+
+            <!-- Hourly specifics box (Bottom panel like the map in the image) -->
+            <section class="hourly-pane framed-box">
+              <div class="hourly-header">
+                <h3>Detalle Horario de la Jornada Seleccionada</h3>
+                <p id="selected-day-label">Hoy</p>
+              </div>
+              <div id="hourly-grid" class="hourly-grid">
+                <!-- Dynamically populated hours for clicked day -->
+              </div>
+            </section>
+            
+          </div>
+
+          <!-- Pestaña de Ciclos Lunares -->
+          <div id="moon-tab-content" class="moon-content hidden">
+            <section class="framed-box moon-layout">
+              <h2>El Calendario Lunar</h2>
+              <div class="moon-main-display">
+                 <div id="large-moon-icon" class="large-moon"></div>
+                 <h3 id="large-moon-title" class="moon-title">--</h3>
+                 <p class="moon-desc">La disposición de los astros nocturnos rige las mareas y el destino de la urbe.</p>
+              </div>
+
+              <div class="moon-calendar">
+                <div class="moon-calendar-header" id="moon-calendar-header">MES MMXXVI</div>
+                <div class="moon-calendar-days">
+                  <div>DOM</div><div>LUN</div><div>MAR</div><div>MIÉ</div><div>JUE</div><div>VIE</div><div>SÁB</div>
+                </div>
+                <div class="moon-calendar-grid" id="moon-calendar-grid">
+                  <!-- Dynamically populated days -->
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Floating Modal for Hourly Details -->
+          <div id="hour-modal" class="modal hidden">
+            <div class="modal-content irregular-border">
+              <button id="modal-close" class="modal-close-btn">&times;</button>
+              <h2 id="modal-time" class="modal-time">--:--</h2>
+              <div id="modal-icon-container" class="modal-icon-container"></div>
+              <h3 id="modal-desc" class="modal-desc">--</h3>
+              <div class="modal-stats">
+                <div class="stat-box">
+                  <span>Temp.</span>
+                  <strong id="modal-temp" class="stat-temp">--°C</strong>
+                </div>
+                <div class="stat-box">
+                  <span>Lluvia</span>
+                  <strong id="modal-rain">--%</strong>
+                </div>
+                <div class="stat-box">
+                  <span>Viento</span>
+                  <strong id="modal-wind">-- km/h</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </main>
+        
+        <footer class="app-footer">
+          <p>Extraído de las tablillas de <a href="https://www.aemet.es/" target="_blank">AEMET</a></p>
+        </footer>
+
+      </div>
+    </div>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
